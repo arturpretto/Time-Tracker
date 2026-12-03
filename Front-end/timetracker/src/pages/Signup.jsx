@@ -4,14 +4,14 @@ import { useNavigate, Link } from "react-router-dom"
 
 export default function Landing() {
     const navigate = useNavigate()
-    const nome = useRef()
+    const name = useRef()
     const email = useRef()
     const password = useRef()
 
     const handleSignup = async (e) => {
         e.preventDefault()
 
-        if (!nome.current.value || !email.current.value || !password.current.value) {
+        if (!name.current.value || !email.current.value || !password.current.value) {
             alert("Preencha todos os campos!")
             return
         }
@@ -23,7 +23,7 @@ export default function Landing() {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    nome: nome.current.value,
+                    name: name.current.value,
                     email: email.current.value,
                     password: password.current.value
                 })
@@ -47,7 +47,7 @@ export default function Landing() {
             <div className={style.signupBox}>
                 <h1>CADASTRAR</h1>
                 <form className={style.signForm}>
-                    <input type="text" placeholder="Nome..." className={style.signInput} ref={nome} />
+                    <input type="text" placeholder="Nome..." className={style.signInput} ref={name} />
                     <input type="text" placeholder="E-mail..." className={style.signInput} ref={email} />
                     <input type="password" placeholder="Senha..." className={style.signInput} ref={password} />
                     <button type="submit" className={style.formBtn} onClick={handleSignup}>CADASTRAR</button>

@@ -1,10 +1,14 @@
 {
   "users": [
     {
-      "id": "7ca0d747-4b8c-4113-8fdf-164b2cdce8cb",
-      "nome": "artur",
+      "id": "f3e8141e-8926-4dac-a623-32a3e0515729",
+      "name": "artur",
       "email": "aap051059@gmail.com",
-      "password": "1234"
+      "hashedPassword": "$2b$10$stFaiEO9Cq7deXejZWQlLefVwoyvvXavZOfEGPwtUwm4nvF.OVQ4u",
+      "roles": [
+        "admin"
+      ]
     }
-  ]
+  ],
+  "companies": []
 }

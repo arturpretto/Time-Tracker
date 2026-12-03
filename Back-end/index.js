@@ -2,65 +2,112 @@ const express = require('express');
 const cors = require('cors');
 const { randomUUID } = require('crypto');
 const { readDB, writeDB } = require('./db');
+const bcrypt = require('bcryptjs');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+const saltRounds = 10
+
+app.get('/companies', async (req, res) => {
+    try {
+        const data = await readDB()
+        res.status(200).json(data.companies)
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: 'Erro ao ler empresas' })
+    }
+})
+
+app.post('/companies', async (req, res) => {
+    try {
+        const { company_name, cnpj } = req.body
+
+        if (!company_name || !cnpj) {
+            return res.status(400).json({ message: 'Nome da empresa e CNPJ são obrigatórios' })
+        }
+
+        const data = await readDB();
+
+        if ((data.companies || []).some(c => c.company_name === company_name)) {
+            return res.status(409).json({ message: 'Empresa já cadastrada' })
+        }
+
+        const company = { id: randomUUID(), company_name, cnpj }
+        data.companies.push(company)
+
+        await writeDB(data)
+
+        res.status(201).json({ message: 'Empresa criada com sucesso', company: company })
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: 'Erro ao criar empresa' });
+    }
+})
+
 app.get('/users', async (req, res) => {
     try {
-        const data = await readDB();
-        res.status(200).json(data.users);
+        const data = await readDB()
+        res.status(200).json(data.users)
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ message: 'Erro ao ler usuários' });
+        console.error(err)
+        res.status(500).json({ message: 'Erro ao ler usuários' })
     }
 });
 
 app.post('/users', async (req, res) => {
     try {
-        const { nome, email, password } = req.body;
+        const { name, email, password } = req.body
 
-        if (!nome || !email || !password) {
-            return res.status(400).json({ message: 'nome, email e password são obrigatórios' });
+        if (!name || !email || !password) {
+            return res.status(400).json({ message: 'Nome, e-mail e senha são obrigatórios' })
         }
 
         const data = await readDB();
 
-        if (data.users.some(u => u.email === email)) {
-            return res.status(409).json({ message: 'Email já cadastrado' });
+        if ((data.users || []).some(u => u.email === email)) {
+            return res.status(409).json({ message: 'E-mail já cadastrado' })
         }
 
-        const user = { id: randomUUID(), nome, email, password };
-        data.users.push(user);
+        const hashedPassword = await bcrypt.hash(password, saltRounds)
 
-        await writeDB(data);
+        const user = { id: randomUUID(), nome, email, hashedPassword, roles: ['regular'] }
+        data.users.push(user)
 
-        res.status(201).json({ message: 'Usuário criado com sucesso', user });
+        await writeDB(data)
+
+        const { hashedPassword: _, ...safeUser } = user
+        res.status(201).json({ message: 'Usuário criado com sucesso', user: safeUser })
     } catch (err) {
-        console.error(err);
+        console.error(err)
         res.status(500).json({ message: 'Erro ao criar usuário' });
     }
 });
 
 app.post('/users/login', async (req, res) => {
     try {
-        const { email, password } = req.body;
-        const data = await readDB();
-        const userFound = data.users.find(
-            u => u.email === email && u.password === password
-        );
+        const { email, password } = req.body
+        const data = await readDB()
+
+        const userFound = data.users.find(u => u.email === email);
 
         if (!userFound) {
-            return res.status(404).json({ message: 'Email ou senha incorretos' });
+            return res.status(404).json({ message: 'E-mail ou senha incorretos' })
+        }
+
+        const isPasswordValid = await bcrypt.compare(password, userFound.hashedPassword);
+
+        if (!isPasswordValid) {
+            return res.status(404).json({ message: 'E-mail ou senha incorretos' })
         }
 
         const { password: _, ...safeUser } = userFound;
-        res.status(200).json({ message: 'Logado', user: safeUser });
+        res.status(200).json({ message: 'Logado', user: safeUser })
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ message: 'Erro no login' });
+        console.error(err)
+        res.status(500).json({ message: 'Erro no login' })
     }
 });
 
-app.listen(3000, () => console.log('Servidor rodando em http://localhost:3000'));
+app.listen(3000, () => console.log('Servidor rodando em http://localhost:3000'))
