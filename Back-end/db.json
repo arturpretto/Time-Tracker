@@ -1,14 +1,21 @@
 {
   "users": [
     {
-      "id": "f3e8141e-8926-4dac-a623-32a3e0515729",
+      "id": "feca0915-4e50-49ff-9788-86edaff895ba",
       "name": "artur",
       "email": "aap051059@gmail.com",
-      "hashedPassword": "$2b$10$stFaiEO9Cq7deXejZWQlLefVwoyvvXavZOfEGPwtUwm4nvF.OVQ4u",
+      "hashedPassword": "$2b$10$vFWpXn0oC96DOWLcqSAd4e/q7l.efXk7lG7eGYf/wFFtbU1E1pY5G",
       "roles": [
         "admin"
-      ]
+      ],
+      "cnpj": "05105941071"
     }
   ],
-  "companies": []
+  "companies": [
+    {
+      "id": "489db4a2-d127-4cb1-8186-320035784581",
+      "company_name": "TELECON SISTEMAS",
+      "cnpj": "93702538000129"
+    }
+  ]
 }

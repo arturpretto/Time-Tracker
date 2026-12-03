@@ -58,10 +58,10 @@ app.get('/users', async (req, res) => {
 
 app.post('/users', async (req, res) => {
     try {
-        const { name, email, password } = req.body
+        const { name, email, password, cnpj } = req.body
 
-        if (!name || !email || !password) {
-            return res.status(400).json({ message: 'Nome, e-mail e senha são obrigatórios' })
+        if (!name || !email || !password || !cnpj) {
+            return res.status(400).json({ message: 'Todos os campos são obrigatórios' })
         }
 
         const data = await readDB();
@@ -72,7 +72,7 @@ app.post('/users', async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, saltRounds)
 
-        const user = { id: randomUUID(), nome, email, hashedPassword, roles: ['regular'] }
+        const user = { id: randomUUID(), name, email, hashedPassword, roles: ['regular'], cnpj }
         data.users.push(user)
 
         await writeDB(data)
