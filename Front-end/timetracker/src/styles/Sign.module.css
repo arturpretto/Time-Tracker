@@ -9,33 +9,36 @@
 
 .loginBox {
     width: 30%;
-    height: 60dvh;
+    height: auto;
     background-color: #ffffff18;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.9);
 }
 
 .signupBox {
     width: 30%;
-    height: 70dvh;
+    height: auto;
     background-color: #ffffff18;
     border-radius: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.9);
 }
 
-.signForm {
+.form {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-evenly;
     height: 80%;
     width: 80%;
+    gap: 15px;
 }
 
 .signInput {

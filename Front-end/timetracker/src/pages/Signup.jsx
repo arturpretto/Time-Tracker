@@ -48,7 +48,7 @@ export default function Landing() {
         <div className={style.background}>
             <div className={style.signupBox}>
                 <h1>CADASTRAR</h1>
-                <form className={style.signForm}>
+                <form className={style.form}>
                     <input type="text" placeholder="Nome..." className={style.signInput} ref={name} />
                     <input type="text" placeholder="E-mail..." className={style.signInput} ref={email} />
                     <input type="text" placeholder="CNPJ..." maxLength="18" inputMode="numeric" className={style.signInput} ref={cnpj} />

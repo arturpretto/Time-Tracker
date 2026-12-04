@@ -85,6 +85,22 @@ app.post('/users', async (req, res) => {
     }
 });
 
+app.get('/users/:id', async (req, res) => {
+    try {
+        const data = await readDB();
+        const userFound = data.users.find(u => u.id === req.params.id);
+
+        if (!userFound) {
+            return res.status(404).json({ message: 'Usuário não encontrado' });
+        }
+
+        const { hashedPassword: _, ...safeUser } = userFound;
+        res.status(200).json({ user: safeUser });
+    } catch (err) {
+        res.status(500).json({ message: 'Erro ao buscar usuário' });
+    }
+});
+
 app.post('/users/login', async (req, res) => {
     try {
         const { email, password } = req.body

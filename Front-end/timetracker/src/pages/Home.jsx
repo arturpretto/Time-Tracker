@@ -1,11 +1,50 @@
 import styles from "../styles/Home.module.css"
+import PermissionGuard from "../components/PermissionGuard"
 import Nav from "../components/Nav"
+import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react"
 
 export default function Home() {
+    const navigate = useNavigate()
+    const [currentUser, setCurrentUser] = useState(null)
+
+    const signOut = () => {
+        localStorage.setItem("userId", "")
+        navigate("/")
+    }
+
+    useEffect(() => {
+        const fetch = async () => {
+            const userId = localStorage.getItem("userId")
+
+            if (!userId) return
+
+            try {
+                const response = await fetch(`http://localhost:3000/users/${userId}}`)
+
+                if (!response.ok) {
+                    throw new Error("Usuário não encontrado")
+                }
+
+                const data = await response.json()
+                setCurrentUser(data.user)
+            } catch (err) {
+                console.error(err)
+                alert("Erro ao buscar usuário ou usuário não logado")
+                navigate("/login")
+            }
+        }
+
+        fetch()
+    })
+
     return (
-        <div>
-            <Nav />
-            <h1>HOME PAGE</h1>
+        <div className={styles.background} >
+            <PermissionGuard allowedRoles={'regular'} currentUser={currentUser} >
+                <Nav />
+                <h1>HOME PAGE</h1>
+                <button onClick={signOut} className={styles.signOutButton}>SAIR</button>
+            </PermissionGuard>
         </div>
     )
 }

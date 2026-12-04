@@ -45,7 +45,7 @@ export default function Login() {
         <div className={style.background}>
             <div className={style.loginBox}>
                 <h1>ENTRAR</h1>
-                <form className={style.signForm}>
+                <form className={style.form}>
                     <input type="text" placeholder="E-mail..." className={style.signInput} ref={email} />
                     <input type="password" placeholder="Senha..." className={style.signInput} ref={password} />
                     <button type="submit" className={style.formBtn} onClick={handleLogin}>ENTRAR</button>

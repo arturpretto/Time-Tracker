@@ -6,3 +6,18 @@
     align-items: center;
     justify-content: center;
 }
+
+.signOutButton {
+    background-color: var(--primary-color);
+    height: 8dvh;
+    padding: 0.8rem;
+    color: #fff;
+    box-shadow: 0 0 10px var(--primary-color);
+    border: none;
+    width: 10dvw;
+}
+
+.signOutButton:hover {
+    background-color: var(--primary-hover);
+    transition: 0.2s;
+}
