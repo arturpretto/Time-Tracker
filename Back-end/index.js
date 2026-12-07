@@ -10,6 +10,30 @@ app.use(express.json());
 
 const saltRounds = 10
 
+app.post('/workschedule', async (req, res) => {
+    try { } catch (err) { }
+})
+
+app.get('/workschedule', async (req, res) => {
+    try { } catch (err) { }
+})
+
+app.post('/punch', async (req, res) => {
+    try { } catch (err) { }
+})
+
+app.get('/punch', async (req, res) => {
+    try { } catch (err) { }
+})
+
+app.post('/workhours', async (req, res) => {
+    try { } catch (err) { }
+})
+
+app.get('/workhours', async (req, res) => {
+    try { } catch (err) { }
+})
+
 app.get('/companies', async (req, res) => {
     try {
         const data = await readDB()
