@@ -3,6 +3,7 @@ const cors = require('cors');
 const { randomUUID } = require('crypto');
 const { readDB, writeDB } = require('./db');
 const bcrypt = require('bcryptjs');
+const { write } = require('fs');
 
 const app = express();
 app.use(cors());
@@ -11,11 +12,46 @@ app.use(express.json());
 const saltRounds = 10
 
 app.post('/workschedule', async (req, res) => {
-    try { } catch (err) { }
+    try {
+        const { user_id, shift_start, shift_end, break_start, break_end } = req.body
+
+        function timeToMinutes(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return (hours * 60) + minutes;
+        }
+
+        const startM = timeToMinutes(shift_start);
+        const endM = timeToMinutes(shift_end);
+        const breakStartM = timeToMinutes(break_start);
+        const breakEndM = timeToMinutes(break_end);
+
+        const totalWorkMinutes = (endM - startM) - (breakEndM - breakStartM);
+
+        const workload = totalWorkMinutes / 60;
+
+        const data = await readDB();
+
+        const schedule = { user_id, shift_start, shift_end, break_start, break_end, workload }
+
+        data.work_schedule.push(schedule)
+
+        await writeDB(data)
+
+        res.status(201).json({ message: 'Jornada atribuída com sucesso' })
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: 'Erro ao cadastrar jornada' });
+    }
 })
 
 app.get('/workschedule', async (req, res) => {
-    try { } catch (err) { }
+    try {
+        const data = await readDB()
+        res.status(200).json(data.work_schedule)
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ message: 'Erro ao ler jornadas' })
+    }
 })
 
 app.post('/punch', async (req, res) => {
