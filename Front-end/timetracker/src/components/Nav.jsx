@@ -5,6 +5,11 @@ import { House } from "lucide-react"
 export default function Nav() {
     const navigate = useNavigate()
 
+    const signOut = () => {
+        localStorage.setItem("userId", "")
+        navigate("/")
+    }
+
     return (
         <header className={style.header}>
             <div className={style.homeContainer}>
@@ -14,6 +19,7 @@ export default function Nav() {
             <div className={style.pointsContainer}>
                 <h3>Pontos</h3>
             </div>
+            <button onClick={signOut} className={styles.signOutButton}>SAIR</button>
         </header>
     )
 }

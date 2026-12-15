@@ -1,8 +1,6 @@
 import style from "../styles/PermissionBlock.module.css"
 
-export default function PermissionGuard({ allowedRoles, currentUser, children }) {
-    const id = localStorage.getItem("userId")
-    if (id) return children
+export default function PermissionGuard({ allowedRoles = [], currentUser, children }) {
 
     if (!currentUser) {
         return (

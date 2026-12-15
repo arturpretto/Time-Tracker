@@ -178,7 +178,7 @@ app.post('/users/login', async (req, res) => {
             return res.status(404).json({ message: 'E-mail ou senha incorretos' })
         }
 
-        const { password: _, ...safeUser } = userFound;
+        const { hashedPassword: _, ...safeUser } = userFound;
         res.status(200).json({ message: 'Logado', user: safeUser })
     } catch (err) {
         console.error(err)
