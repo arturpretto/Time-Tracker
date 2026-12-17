@@ -1,9 +1,19 @@
 .header {
     display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 24px;
+    height: 10%;
+    width: 100%;
 }
 
-.homeContainer {
+.homeContainer,
+.pointsContainer,
+.signoutContainer {
     display: flex;
     align-items: center;
+}
+
+button {
+    color: white;
 }

@@ -1,4 +1,4 @@
-import styles from "../styles/Punch.module.css"
+import style from "../styles/Punch.module.css"
 import PermissionGuard from "../components/PermissionGuard"
 import Nav from "../components/Nav"
 import { useNavigate } from "react-router-dom"
@@ -48,14 +48,19 @@ export default function Punch() {
     }, [navigate])
 
     if (loading) {
-        return <p>Carregando...</p>
+        return (
+            <div className={style.background}>
+                <p>Carregando...</p>
+            </div>)
     }
 
     return (
-        <div className={styles.background} >
+        <div className={style.background} >
             <PermissionGuard allowedRoles={'regular'} currentUser={currentUser} >
                 <Nav />
-                <FingerprintPattern />
+                <div className={style.fingerPrintCircle}>
+                    <FingerprintPattern size={120} />
+                </div>
             </PermissionGuard>
         </div>
     )

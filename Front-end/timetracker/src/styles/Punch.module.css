@@ -6,3 +6,17 @@
     align-items: center;
     justify-content: center;
 }
+
+.fingerPrintCircle {
+    background-color: var(--primary-color);
+    border-radius: 70px;
+    padding: 24px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.fingerPrintCircle:hover {
+    transition: 0.2s;
+    background-color: var(--primary-hover);
+}
